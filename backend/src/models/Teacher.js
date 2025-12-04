@@ -2,7 +2,7 @@ import mongoose from "mongoose"
 import validator from "validator"
 const { Schema, model } = mongoose;
 
-const userSchema = new Schema({
+const teacherSchema = new Schema({
 	fullName: {
 		type: String,
 		required: true,
@@ -23,6 +23,11 @@ const userSchema = new Schema({
 				throw new Error("Invalid email")
 			}
 		}
-	},{
+	}
+},
+	{
 	timestamps: true
-})
+	}
+)
+const Teacher = model("Teacher", teacherSchema)
+export default Teacher;
